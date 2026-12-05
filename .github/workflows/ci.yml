@@ -320,7 +320,7 @@ jobs:
 
       - name: Create Release Draft
         if: steps.check_version.outputs.changed == 'true'
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: v${{ steps.check_version.outputs.version }}
           name: v${{ steps.check_version.outputs.version }}
@@ -405,7 +405,7 @@ jobs:
 
       - name: Upload release assets and SBOM
         if: github.event_name == 'release'
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           files: |
             dist/*.whl
@@ -550,7 +550,7 @@ jobs:
           subject-path: dist/winbearable-*.zip
 
       - name: Upload Winget zip and manifests to release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: ${{ inputs.release_tag || github.ref_name }}
           files: |
