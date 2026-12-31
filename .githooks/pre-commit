@@ -99,9 +99,14 @@ run_wsl_docker() {
     fi
 }
 
+DOCKER_VOL_SUFFIX=""
+if command -v getenforce >/dev/null 2>&1 && [[ "$(getenforce 2>/dev/null || true)" == "Enforcing" ]]; then
+    DOCKER_VOL_SUFFIX=":z"
+fi
+
 echo "--> [3/4] Running TruffleHog secret scan (container)..."
 if command -v docker >/dev/null 2>&1; then
-    run_docker run --rm -v "$REPO_ROOT":/src -w /src "trufflesecurity/trufflehog:${TRUFFLEHOG_VERSION}" git file:///src --only-verified --fail
+    run_docker run --rm -v "$REPO_ROOT":/src${DOCKER_VOL_SUFFIX} -w /src "trufflesecurity/trufflehog:${TRUFFLEHOG_VERSION}" git file:///src --only-verified --fail
 elif command -v docker.exe >/dev/null 2>&1; then
     WIN_REPO="$(cygpath -w "$REPO_ROOT" 2>/dev/null || wslpath -w "$REPO_ROOT")"
     docker.exe run --rm -v "${WIN_REPO}:/src" -w /src "trufflesecurity/trufflehog:${TRUFFLEHOG_VERSION}" git file:///src --only-verified --fail
@@ -115,7 +120,7 @@ fi
 
 echo "--> [4/4] Running Trivy vulnerability scan (container)..."
 if command -v docker >/dev/null 2>&1; then
-    run_docker run --rm -v "$REPO_ROOT":/src -v trivy-cache:/root/.cache -w /src "aquasec/trivy:${TRIVY_VERSION}" fs --scanners vuln --skip-dirs .venv,.venv-win,.mypy_cache,.ruff_cache,.pytest_cache --severity HIGH,CRITICAL --exit-code 1 .
+    run_docker run --rm -v "$REPO_ROOT":/src${DOCKER_VOL_SUFFIX} -v trivy-cache:/root/.cache -w /src "aquasec/trivy:${TRIVY_VERSION}" fs --scanners vuln --skip-dirs .venv,.venv-win,.mypy_cache,.ruff_cache,.pytest_cache --severity HIGH,CRITICAL --exit-code 1 .
 elif command -v docker.exe >/dev/null 2>&1; then
     WIN_REPO="$(cygpath -w "$REPO_ROOT" 2>/dev/null || wslpath -w "$REPO_ROOT")"
     docker.exe run --rm -v "${WIN_REPO}:/src" -v trivy-cache:/root/.cache -w /src "aquasec/trivy:${TRIVY_VERSION}" fs --scanners vuln --skip-dirs .venv,.venv-win,.mypy_cache,.ruff_cache,.pytest_cache --severity HIGH,CRITICAL --exit-code 1 .
