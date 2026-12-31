@@ -77,22 +77,22 @@ uv tool install git+https://github.com/hellqvio86/winbearable.git
 pipx install git+https://github.com/hellqvio86/winbearable.git
 ```
 
-### Option 5: Windows Package Manager (`winget` — Submission In Progress)
+### Option 5: Windows Package Manager (`winget` — Standalone Binary, No Python Required)
 
-A `winget-pkgs` submission for `hellqvio86.winbearable` (portable standalone `wb.exe` built from each GitHub Release) is currently in review:
-- **Tracking PR:** [microsoft/winget-pkgs#481812](https://github.com/microsoft/winget-pkgs/pull/481812)
-
-Once accepted and merged into the Windows Package Manager community repository, you will be able to install and upgrade `winbearable` without a Python runtime via:
+`winbearable` is available in the Windows Package Manager community repository as `hellqvio86.winbearable` (portable standalone `wb.exe` built from each GitHub Release; [microsoft/winget-pkgs#481812](https://github.com/microsoft/winget-pkgs/pull/481812)):
 
 ```powershell
 winget install --id hellqvio86.winbearable --exact
 ```
 
-In the meantime, you can also download the standalone `winbearable-<version>-win-x64.zip` archive (with SHA-256 checksum) directly from [GitHub Releases](https://github.com/hellqvio86/winbearable/releases).
+You can also download the standalone `winbearable-<version>-win-x64.zip` archive (with SHA-256 checksum) directly from [GitHub Releases](https://github.com/hellqvio86/winbearable/releases).
 
 ### 🔄 Updating `winbearable`
 
 ```bash
+# If installed via winget:
+winget upgrade --id hellqvio86.winbearable --exact
+
 # If installed via uv tool:
 uv tool upgrade winbearable
 
